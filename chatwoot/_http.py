@@ -60,8 +60,10 @@ class HTTPClient:
         """Handle error responses and raise appropriate exceptions."""
         try:
             error_data = response.json()
+            error = error_data.get("error")
+            fallback = error if isinstance(error, str) and error else "Unknown error"
             description = error_data.get(
-                "description", error_data.get("message", "Unknown error")
+                "description", error_data.get("message", fallback)
             )
             errors = error_data.get("errors")
         except Exception:
@@ -230,8 +232,10 @@ class AsyncHTTPClient:
         """Handle error responses and raise appropriate exceptions."""
         try:
             error_data = response.json()
+            error = error_data.get("error")
+            fallback = error if isinstance(error, str) and error else "Unknown error"
             description = error_data.get(
-                "description", error_data.get("message", "Unknown error")
+                "description", error_data.get("message", fallback)
             )
             errors = error_data.get("errors")
         except Exception:
